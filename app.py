@@ -73,6 +73,7 @@ if st.button("🔎 Buscar Pokémon"):
         else:
             pokemon = formatar_pokemon(dados)
             st.header(f"{pokemon['nome']} #{pokemon['numero']}")
+            st.divider()
             coluna1, coluna2 = st.columns(2)
             with coluna1:
                 st.image(

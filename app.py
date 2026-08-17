@@ -36,14 +36,19 @@ def formatar_pokemon(dados):
         tipos[tipo["type"]["name"]]
         for tipo in dados["types"]
     ]
+    habilidades = [
+        habilidade["ability"]["name"].capitalize()
+        for habilidade in dados["abilities"]
+    ]
     return {
-        "nome": nome,
-        "numero": numero,
-        "altura": altura,
-        "peso": peso,
-        "imagem": imagem,
-        "tipos": ", ".join(tipos_pokemon)
-    }
+    "nome": nome,
+    "numero": numero,
+    "altura": altura,
+    "peso": peso,
+    "imagem": imagem,
+    "tipos": ", ".join(tipos_pokemon),
+    "habilidades": ", ".join(habilidades)
+}
 st.set_page_config(
     page_title="PokéBusca",
     page_icon="⚡",
@@ -87,3 +92,4 @@ if st.button("🔎 Buscar Pokémon"):
                     "Peso",
                     f"{pokemon['peso']} kg"
                 )
+                st.write(f"**Habilidades:** {pokemon['habilidades']}")
